@@ -11,7 +11,7 @@
   --text-primary: #ffffff;
   --text-secondary: #b3b9c9;
 
-  /* CATZ brand and utility colours */
+
   --catz-green: #00ff66;
   --danger-red: #ff3344;
   --discord-blurple: #5865f2;
@@ -38,7 +38,7 @@ body {
   position: relative;
   overflow-x: hidden;
   color: var(--text-primary);
-  background-color: var(--bg-main);
+  background-color: #03043a;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif;
@@ -48,22 +48,21 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
+
   background:
-    linear-gradient(rgba(5, 12, 28, 0.25), rgba(5, 12, 28, 0.25)),
-    radial-gradient(rgba(255, 255, 255, 0.1) 1.2px, transparent 0),
-    linear-gradient(
-      180deg,
-      rgba(6, 17, 38, 0.88) 0%,
-      rgba(4, 11, 26, 0.98) 100%
-    );
+    radial-gradient(
+      rgba(255, 255, 255, 0.08) 1.2px,
+      transparent 1.2px
+    ),
+    #00007000;
+
   background-size:
-    cover,
     32px 32px,
-    cover;
-  background-position: center top;
+    auto;
+
+  z-index: 1;
 }
+
 
 
 /* ========================================================================== 
