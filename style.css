@@ -4,12 +4,12 @@
 :root {
   color-scheme: dark;
 
-  --bg-main: #040b1a;
-  --bg-card: rgba(20, 20, 25, 0.7);
-  --border-neutral: rgba(255, 255, 255, 0.05);
+  --bg-main: #050a2b;
+  --bg-card: rgba(24, 47, 112, 0.72);
+  --border-neutral: rgba(255, 255, 255, 0.08);
 
   --text-primary: #ffffff;
-  --text-secondary: #b3b9c9;
+  --text-secondary: #d7def2;
 
 
   --catz-green: #00ff66;
@@ -38,7 +38,7 @@ body {
   position: relative;
   overflow-x: hidden;
   color: var(--text-primary);
-  background-color: #03043a;
+  background-color: var(--bg-main);
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif;
@@ -49,17 +49,46 @@ body::before {
   position: fixed;
   inset: 0;
 
-  background:
-    radial-gradient(
-      rgba(255, 255, 255, 0.08) 1.2px,
-      transparent 1.2px
-    ),
-    #00007000;
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #17275f 0%,
+    #0d1947 58%,
+    #040823 100%
+  );
 
-  background-size:
-    32px 32px,
-    auto;
+  pointer-events: none;
+  z-index: 0;
+}
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  /* Perspective grid drawn directly as SVG, so it cannot tilt or clip. */
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201600%20900%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22none%22%20stroke=%22%237f9aeb%22%20stroke-width=%221%22%3E%3Cpath%20d=%22M480%20387%20L-1920%20900%22/%3E%3Cpath%20d=%22M500%20387%20L-1750%20900%22/%3E%3Cpath%20d=%22M520%20387%20L-1580%20900%22/%3E%3Cpath%20d=%22M540%20387%20L-1410%20900%22/%3E%3Cpath%20d=%22M560%20387%20L-1240%20900%22/%3E%3Cpath%20d=%22M580%20387%20L-1070%20900%22/%3E%3Cpath%20d=%22M600%20387%20L-900%20900%22/%3E%3Cpath%20d=%22M620%20387%20L-730%20900%22/%3E%3Cpath%20d=%22M640%20387%20L-560%20900%22/%3E%3Cpath%20d=%22M660%20387%20L-390%20900%22/%3E%3Cpath%20d=%22M680%20387%20L-220%20900%22/%3E%3Cpath%20d=%22M700%20387%20L-50%20900%22/%3E%3Cpath%20d=%22M720%20387%20L120%20900%22/%3E%3Cpath%20d=%22M740%20387%20L290%20900%22/%3E%3Cpath%20d=%22M760%20387%20L460%20900%22/%3E%3Cpath%20d=%22M780%20387%20L630%20900%22/%3E%3Cpath%20d=%22M800%20387%20L800%20900%22/%3E%3Cpath%20d=%22M820%20387%20L970%20900%22/%3E%3Cpath%20d=%22M840%20387%20L1140%20900%22/%3E%3Cpath%20d=%22M860%20387%20L1310%20900%22/%3E%3Cpath%20d=%22M880%20387%20L1480%20900%22/%3E%3Cpath%20d=%22M900%20387%20L1650%20900%22/%3E%3Cpath%20d=%22M920%20387%20L1820%20900%22/%3E%3Cpath%20d=%22M940%20387%20L1990%20900%22/%3E%3Cpath%20d=%22M960%20387%20L2160%20900%22/%3E%3Cpath%20d=%22M980%20387%20L2330%20900%22/%3E%3Cpath%20d=%22M1000%20387%20L2500%20900%22/%3E%3Cpath%20d=%22M1020%20387%20L2670%20900%22/%3E%3Cpath%20d=%22M1040%20387%20L2840%20900%22/%3E%3Cpath%20d=%22M1060%20387%20L3010%20900%22/%3E%3Cpath%20d=%22M1080%20387%20L3180%20900%22/%3E%3Cpath%20d=%22M1100%20387%20L3350%20900%22/%3E%3Cpath%20d=%22M1120%20387%20L3520%20900%22/%3E%3Cpath%20d=%22M0%20392.13%20H1600%22/%3E%3Cpath%20d=%22M0%20407.52%20H1600%22/%3E%3Cpath%20d=%22M0%20433.17%20H1600%22/%3E%3Cpath%20d=%22M0%20469.08%20H1600%22/%3E%3Cpath%20d=%22M0%20515.25%20H1600%22/%3E%3Cpath%20d=%22M0%20571.68%20H1600%22/%3E%3Cpath%20d=%22M0%20638.37%20H1600%22/%3E%3Cpath%20d=%22M0%20715.32%20H1600%22/%3E%3Cpath%20d=%22M0%20802.53%20H1600%22/%3E%3Cpath%20d=%22M0%20900.00%20H1600%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Fade the horizon in smoothly; keep the floor below the hero. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 43%,
+    rgba(0, 0, 0, 0.15) 53%,
+    rgba(0, 0, 0, 0.65) 76%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 43%,
+    rgba(0, 0, 0, 0.15) 53%,
+    rgba(0, 0, 0, 0.65) 76%,
+    black 100%
+  );
+  opacity: 0.22;
+
+  pointer-events: none;
   z-index: 1;
 }
 
@@ -93,8 +122,8 @@ body::before {
 
 #about {
   padding: 40px 40px 48px;
-  background: rgba(16, 39, 90, 0.27);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(28, 51, 122, 0.575);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -140,7 +169,7 @@ h1 {
   font-size: 3.2rem;
   font-weight: 800;
   letter-spacing: -1px;
-  text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  text-shadow: none;
 }
 
 h2 {
@@ -350,8 +379,8 @@ p {
   padding: 40px;
   background: linear-gradient(
     145deg,
-    rgba(20, 20, 25, 0.82),
-    rgba(14, 20, 18, 0.72)
+    rgba(30, 55, 125, 0.76),
+    rgba(23, 43, 105, 0.72)
   );
   border: 1px solid var(--border-neutral);
   border-bottom: 3px solid var(--catz-green);
@@ -573,7 +602,7 @@ a:focus-visible {
   gap: 40px;
   padding: 10px 12px 10px 28px;
   transform: translateX(-50%);
-  background: rgba(16, 39, 90, 0.35);
+  background: rgba(19, 39, 94, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 100px;
   backdrop-filter: blur(16px);
